@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#392558">
+  <meta name="description" content="Quatro dígitos, um novo mundo. Decifre a senha e explore seu próprio Cofre OS.">
+  <title>Cofre OS — Um pequeno mundo para desbloquear</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="system wallpaper-aurora" id="system" data-screen="welcome">
+    <div class="wallpaper" aria-hidden="true"><div class="wallpaper-orb orb-one"></div><div class="wallpaper-orb orb-two"></div><div class="wallpaper-orb orb-three"></div><div class="wallpaper-grain"></div></div>
+    <header class="menu-bar">
+      <div class="menu-left">
+        <button class="brand-button" data-action="system-menu" aria-label="Menu do Cofre OS" aria-expanded="false"><span data-icon="brand"></span></button>
+        <span class="menu-app" id="menuApp">Cofre OS</span>
+        <button class="menu-item" data-app="guide">Como jogar</button>
+        <button class="menu-item desktop-only" data-app="settings">Ajustes</button>
+      </div>
+      <div class="menu-right">
+        <span class="desktop-only focus-label"><span data-icon="moon"></span> Um pouco de foco</span>
+        <button class="status-music" id="statusMusic" data-app="music" aria-label="Abrir Música" hidden><span data-icon="wave"></span></button>
+        <span class="status-wifi" data-icon="wifi" aria-label="Experiência offline"></span>
+        <span class="status-battery" data-icon="battery" aria-label="Bateria virtual cheia"></span>
+        <button class="control-button" data-app="settings" aria-label="Abrir ajustes"><span data-icon="controls"></span></button>
+        <time id="menuClock"></time>
+      </div>
+    </header>
+    <div class="system-menu" id="systemMenu" hidden>
+      <strong>Cofre OS <span>Seu pequeno universo.</span></strong>
+      <button data-app="guide">Como jogar <span>?</span></button>
+      <button data-app="settings">Ajustes <span data-icon="settings"></span></button>
+      <button data-action="new-game">Novo desafio <span data-icon="lock"></span></button>
+      <button data-action="welcome">Tela inicial <span data-icon="home"></span></button>
+    </div>
+    <main id="main">
+      <section class="welcome-screen" id="welcomeScreen" aria-labelledby="welcomeTitle">
+        <div class="lock-time"><time id="largeClock"></time><p id="lockDate"></p></div>
+        <div class="welcome-card glass">
+          <div class="cofre-logo" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <span class="eyebrow">BEM-VINDO AO COFRE OS</span>
+          <h1 id="welcomeTitle">Quatro dígitos.<br>Um mundo só seu.</h1>
+          <p>Decifre a senha. Desbloqueie o sistema.<br>Fique um pouco e explore.</p>
+          <button class="primary-button" data-action="start">Vamos desbloquear <span data-icon="arrow-right"></span></button>
+          <button class="text-button" data-app="guide">Primeira vez? Veja como jogar <span data-icon="arrow-up-right"></span></button>
+        </div>
+        <div class="welcome-bottom"><span data-icon="lock"></span> Um desafio de lógica. Uma recompensa para explorar.</div>
+      </section>
+      <section class="game-screen" id="gameScreen" aria-labelledby="gameTitle" hidden>
+        <div class="game-window">
+          <div class="window-titlebar game-titlebar"><div class="traffic-lights"><button class="traffic close" data-action="welcome" aria-label="Voltar à tela inicial"></button><button class="traffic minimize" data-app="guide" aria-label="Como jogar"></button><button class="traffic maximize" data-app="settings" aria-label="Ajustes do jogo"></button></div><span>Cofre OS</span><span data-icon="lock"></span></div>
+          <div class="game-content">
+            <div class="game-heading"><span class="lock-symbol" data-icon="lock"></span><h1 id="gameTitle">Um código. Muitas possibilidades.</h1><p>Descubra os 4 dígitos para entrar no seu mundo.</p></div>
+            <div class="game-meta"><span id="attemptInfo">Tentativa 1 de 4</span><button id="modeBadge" data-app="settings">Sem repetir <span data-icon="chevron-down"></span></button></div>
+            <div class="board" id="board" role="group" aria-label="Tentativas de senha"></div>
+            <div class="legend"><span><i class="green"></i>Certo</span><span><i class="yellow"></i>Outro lugar</span><span><i class="gray"></i>Não tem</span></div>
+            <p class="game-feedback" id="gameFeedback" role="status">Digite 4 números e confirme para descobrir as pistas.</p>
+            <div class="keypad" id="keypad"><button data-key="1">1<small></small></button><button data-key="2">2<small>ABC</small></button><button data-key="3">3<small>DEF</small></button><button data-key="4">4<small>GHI</small></button><button data-key="5">5<small>JKL</small></button><button data-key="6">6<small>MNO</small></button><button data-key="7">7<small>PQRS</small></button><button data-key="8">8<small>TUV</small></button><button data-key="9">9<small>WXYZ</small></button><button data-key="DEL" class="key-secondary" aria-label="Apagar último dígito"><span data-icon="delete"></span></button><button data-key="0">0</button><button data-key="ENTER" class="key-submit" aria-label="Confirmar tentativa"><span data-icon="arrow-right"></span></button></div>
+            <div class="game-footer"><span class="keyboard-hint"><span data-icon="keyboard"></span> Seu teclado também funciona</span><button class="text-button" data-app="guide">Como jogar <span data-icon="help"></span></button></div>
+          </div>
+        </div>
+        <p class="game-caption"><span data-icon="sparkles"></span> Do outro lado, tem um universo esperando por você.</p>
+      </section>
+      <section class="result-screen" id="resultScreen" aria-labelledby="resultTitle" hidden>
+        <div class="result-card glass"><span class="result-icon" data-icon="lock"></span><span class="eyebrow">CADA PISTA É UM RECOMEÇO</span><h1 id="resultTitle">Quase lá.</h1><p>As tentativas acabaram, mas o próximo<br>desbloqueio pode ser seu.</p><span class="secret-label">A senha desta vez era</span><div class="secret-code" id="secretCode"></div><button class="primary-button" data-action="new-game">Tentar uma nova senha <span data-icon="arrow-right"></span></button><button class="text-button" data-app="guide">Rever as dicas</button></div>
+      </section>
+      <section class="desktop-screen" id="desktopScreen" aria-label="Sistema desbloqueado" hidden>
+        <div class="desktop-greeting"><div class="desktop-eyebrow"><span class="live-dot"></span> ACESSO LIBERADO. POSSIBILIDADES ABERTAS.</div><h1 id="greeting">O dia é seu.</h1><p>Você encontrou a combinação.<br> Agora, encontre algo para fazer.</p><button class="explore-button" data-app="guide">Sinta-se em casa <span data-icon="arrow-up-right"></span></button></div>
+        <div class="desktop-widgets">
+          <button class="date-widget glass" data-app="stats"><div><span class="widget-label" id="widgetMonth"></span><strong id="widgetDay"></strong><span id="widgetWeekday"></span></div><div class="mini-calendar" id="miniCalendar" aria-hidden="true"></div></button>
+          <button class="victory-widget glass" data-app="stats"><span class="widget-label"><span data-icon="unlock"></span> SEU ÚLTIMO DESBLOQUEIO</span><div class="victory-value"><strong id="widgetAttempts">1</strong><span id="widgetAttemptsLabel">tentativa<br>para entrar</span></div><div class="widget-bottom"><span><i class="live-dot"></i> Uma boa combinação.</span><span data-icon="arrow-up-right"></span></div></button>
+          <button class="music-widget glass" data-app="music"><div class="mini-art"><span data-icon="wave"></span></div><div><strong id="musicWidgetTitle">Um respiro</strong><span id="musicWidgetSubtitle">Uma trilha para explorar</span></div><span data-icon="play"></span></button>
+        </div>
+        <div class="desktop-shortcuts"><button data-app="photos"><span class="desktop-folder" data-icon="folder"></span><span>Meus cenários</span></button><button data-app="notes"><span class="desktop-note" data-icon="note"></span><span>Ideias soltas</span></button></div>
+        <div class="mobile-apps" id="mobileApps" aria-label="Aplicativos"></div>
+        <button class="spotlight-trigger" data-action="spotlight"><span data-icon="search"></span><span>Buscar um app</span><kbd class="desktop-only">Ctrl K</kbd></button>
+        <div class="desktop-bottom-note"><span data-icon="sparkles"></span> Pequenas pausas, grandes ideias.</div>
+      </section>
+      <div class="window-area" id="windowArea"></div>
+    </main>
+    <nav class="dock-wrap" id="dockWrap" aria-label="Aplicativos" hidden><div class="dock" id="dock"></div><span class="dock-caption">Seu mundo, desbloqueado.</span></nav>
+    <button class="mobile-home" id="mobileHome" data-action="home" aria-label="Voltar à tela de início" hidden><span></span></button>
+    <div class="unlock-overlay" id="unlockOverlay" hidden><div class="unlock-symbol" data-icon="unlock"></div><h2>Você está dentro.</h2><p>Seu mundo está pronto para explorar.</p></div>
+    <div class="spotlight-backdrop" id="spotlight" hidden><section class="spotlight-panel" role="dialog" aria-modal="true" aria-label="Buscar aplicativos"><div class="spotlight-input"><span data-icon="search"></span><input id="spotlightInput" placeholder="O que você quer abrir?" aria-label="Nome do aplicativo" autocomplete="off"><button data-action="close-spotlight" aria-label="Fechar busca">Esc</button></div><div id="spotlightResults"></div><footer>Seu próximo destino está a um clique.</footer></section></div>
+    <div class="toast" id="toast" role="status" hidden></div>
+    <div class="sr-only" id="announcer" aria-live="polite"></div>
+  </div>
+</body>
+</html>
